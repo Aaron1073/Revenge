@@ -1,0 +1,19 @@
+﻿## Interface: 120107, 120001, 110207, 50504, 40402, 38002, 30405, 20506, 16001, 11509
+## Title: Revenge
+## Notes: Allows you to keep track of enemy players who have ganked you during PvP so you can claim your revenge later!
+## Author: Nagdand @ Laughing Skull
+## SavedVariables: RevengeDB
+## OptionalDeps: Ace3
+## Dependencies:
+## Version: r1
+## X-Category: Combat
+## X-Website: http://www.kanadian.net/AddOns/revenge.php
+## X-Email: bug@kanadian.net
+
+embeds.xml
+
+Revenge.xml
+
+Locale\enUS.lua
+RevengeImportData.lua
+Revenge.lua

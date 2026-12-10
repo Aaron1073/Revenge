@@ -1,0 +1,481 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.blizzard.com/wow/ui/
+..\..\FrameXML\UI.xsd">
+	<Button name="RevengeListNameButtonTemplate" virtual="true">
+		<Size>
+			<AbsDimension x="298" y="16"/>
+		</Size>
+		<Frames>
+			<Frame name="$parentButtonText" setAllPoints="true">
+				<Layers>
+					<Layer level="BORDER">
+						<FontString name="$parentName" inherits="GameFontNormal">
+							<Anchors>
+								<Anchor point="TOPLEFT">
+									<Offset>
+										<AbsDimension x="10" y="-3"/>
+									</Offset>
+								</Anchor>
+							</Anchors>
+						</FontString>
+					</Layer>
+				</Layers>
+			</Frame>
+		</Frames>
+		<Scripts>
+			<OnClick>
+				Revenge:ButtonOnClick();
+				PlaySound("igMainMenuOptionCheckBoxOn");
+			</OnClick>
+		</Scripts>
+		<HighlightTexture file="Interface\QuestFrame\UI-QuestTitleHighlight" alphaMode="ADD"/>
+	</Button>
+	<Frame name="RevengeListFrame" toplevel="true" parent="UIParent" movable="true" enableMouse="true" hidden="true">
+		<Size>
+			<AbsDimension x="384" y="512"/>
+		</Size>
+		<Anchors>
+			<Anchor point="TOPLEFT">
+				<Offset>
+					<AbsDimension x="0" y="-104"/>
+				</Offset>
+			</Anchor>
+		</Anchors>
+		<HitRectInsets>
+			<AbsInset left="0" right="30" top="0" bottom="45"/>
+		</HitRectInsets>
+		<Layers>
+			<Layer level="BACKGROUND">
+				<Texture file="Interface\LFGFrame\UI-LFG-PORTRAIT">
+					<Size>
+						<AbsDimension x="60" y="60"/>
+					</Size>
+					<Anchors>
+						<Anchor point="TOPLEFT">
+							<Offset>
+								<AbsDimension x="7" y="-6"/>
+							</Offset>
+						</Anchor>
+					</Anchors>
+				</Texture>
+			</Layer>
+			<Layer level="ARTWORK">
+				<Texture name="RevengeListTopLeft" file="Interface\PaperDollInfoFrame\UI-Character-General-TopLeft">
+					<Size>
+						<AbsDimension x="256" y="256"/>
+					</Size>
+					<Anchors>
+						<Anchor point="TOPLEFT">
+							<Offset>
+								<AbsDimension x="0" y="0"/>
+							</Offset>
+						</Anchor>
+					</Anchors>
+				</Texture>
+				<Texture name="RevengeListTopRight" file="Interface\PaperDollInfoFrame\UI-Character-General-TopRight">
+					<Size>
+						<AbsDimension x="128" y="256"/>
+					</Size>
+					<Anchors>
+						<Anchor point="TOPRIGHT">
+							<Offset>
+								<AbsDimension x="0" y="0"/>
+							</Offset>
+						</Anchor>
+					</Anchors>
+				</Texture>
+				<Texture name="RevengeListBottomLeft" file="Interface\FriendsFrame\UI-ChannelFrame-BotLeft">
+					<Size>
+						<AbsDimension x="256" y="256"/>
+					</Size>
+					<Anchors>
+						<Anchor point="BOTTOMLEFT">
+							<Offset>
+								<AbsDimension x="0" y="0"/>
+							</Offset>
+						</Anchor>
+					</Anchors>
+				</Texture>
+				<Texture name="RevengeListBottomRight" file="Interface\FriendsFrame\UI-ChannelFrame-BotRight">
+					<Size>
+						<AbsDimension x="128" y="256"/>
+					</Size>
+					<Anchors>
+						<Anchor point="BOTTOMRIGHT">
+							<Offset>
+								<AbsDimension x="0" y="0"/>
+							</Offset>
+						</Anchor>
+					</Anchors>
+				</Texture>
+			</Layer>
+			<Layer level="OVERLAY">
+				<FontString name="RevengeListTitleText" inherits="GameFontNormal" text="Revenge List">
+					<Anchors>
+						<Anchor point="TOP">
+							<Offset>
+								<AbsDimension x="0" y="-18"/>
+							</Offset>
+						</Anchor>
+					</Anchors>
+				</FontString>
+				<FontString name="RevengeListTopText1" inherits="GameFontNormalSmall">
+                    <Anchors>
+                        <Anchor point="TOP" relativeTo="RevengeListTitleText" relativePoint="BOTTOM">
+                            <Offset>
+                                <AbsDimension x="0" y="-6"/>
+		                    </Offset>
+		                </Anchor>
+		            </Anchors>
+		        </FontString>
+		        <FontString name="RevengeListTopText2" inherits="GameFontNormalSmall">
+		            <Anchors>
+                        <Anchor point="TOP" relativeTo="RevengeListTopText1" relativePoint="BOTTOM">
+                            <Offset>
+                                <AbsDimension x="0" y="-1"/>
+		                    </Offset>
+		                </Anchor>
+		            </Anchors>
+		        </FontString>
+		        <FontString name="RevengeListTopText3" inherits="GameFontNormalSmall">
+		            <Anchors>
+		                <Anchor point="TOP" relativeTo="RevengeListTopText2" relativePoint="BOTTOM">
+		                    <Offset>
+		                        <AbsDimension x="0" y="-1"/>
+		                    </Offset>
+		                </Anchor>
+		            </Anchors>
+		        </FontString>
+			</Layer>
+		</Layers>
+		<Frames>
+			<Button name="RevengeListFrameCloseButton" inherits="UIPanelCloseButton">
+				<Anchors>
+					<Anchor point="TOPRIGHT">
+						<Offset>
+							<AbsDimension x="-30" y="-8"/>
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<Scripts>
+					<OnClick>
+						<!-- RevengeList_ApplySettings() -->
+						HideUIPanel( self:GetParent() )
+					</OnClick>
+				</Scripts>
+			</Button>
+			<Frame name="RevengeListFrame" hidden="false" setAllPoints="true">
+				<Frames>
+					<!--Button name="RevengeListAddPlayerButton" inherits="UIPanelButtonTemplate" text="Add Player">
+						<Size>
+							<AbsDimension x="131" y="21"/>
+						</Size>
+						<Anchors>
+							<Anchor point="BOTTOMLEFT" relativeTo="RevengeListFrame">
+								<Offset>
+									<AbsDimension x="17" y="81"/>
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnClick>
+								StaticPopup_Show("REVENGE_ADD");
+							</OnClick>
+							<OnEnter>
+								GameTooltip_AddNewbieTip(self, "Add Player", 1.0, 1.0, 1.0, "Add a player to your RevengeList", 1);
+							</OnEnter>
+							<OnLeave>
+								GameTooltip:Hide();
+							</OnLeave>
+						</Scripts>
+					</Button>
+					<Button name="RevengeListRemovePlayerButton" inherits="UIPanelButtonTemplate" text="Remove Player">
+						<Size>
+							<AbsDimension x="131" y="21"/>
+						</Size>
+						<Anchors>
+							<Anchor point="LEFT" relativeTo="RevengeListAddPlayerButton" relativePoint="RIGHT">
+								<Offset>
+									<AbsDimension x="0" y="0"/>
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnClick>
+								Revenge:Remove();
+							</OnClick>
+							<OnEnter>
+								GameTooltip_AddNewbieTip(self, "Remove Player", 1.0, 1.0, 1.0, "Remove a player from your RevengeList", 1);
+							</OnEnter>
+							<OnLeave>
+								GameTooltip:Hide();
+							</OnLeave>
+						</Scripts>
+					</Button-->
+					<Button name="RevengeListGuildSyncButton" inherits="UIPanelButtonTemplate" text="Options">
+						<Size>
+							<AbsDimension x="79" y="21"/>
+						</Size>
+						<Anchors>
+							<Anchor point="BOTTOMRIGHT" relativeTo="RevengeListFrame">
+								<Offset>
+									<AbsDimension x="-40" y="83" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnClick>
+                                InterfaceOptionsFrame_OpenToCategory( Revenge.ConfigFrames.settings );
+							</OnClick>
+							<OnEnter>
+								GameTooltip_AddNewbieTip(self, "Sync", 1.0, 1.0, 1.0, "This will open the options frame, you can sync you list with you guild from there.", 1);
+							</OnEnter>
+							<OnLeave>
+								GameTooltip:Hide();
+							</OnLeave>
+						</Scripts>
+					</Button>
+					<Button name="RevengeListNameButton1" inherits="RevengeListNameButtonTemplate">
+						<Anchors>
+							<Anchor point="TOPLEFT" relativeTo="FriendsFrame">
+								<Offset>
+									<AbsDimension x="23" y="-80"/>
+								</Offset>
+							</Anchor>
+						</Anchors>
+					</Button>
+					<Button name="RevengeListNameButton2" inherits="RevengeListNameButtonTemplate">
+						<Anchors>
+							<Anchor point="TOP" relativeTo="RevengeListNameButton1" relativePoint="BOTTOM">
+								<Offset>
+									<AbsDimension x="0" y="0"/>
+								</Offset>
+							</Anchor>
+						</Anchors>
+					</Button>
+					<Button name="RevengeListNameButton3" inherits="RevengeListNameButtonTemplate">
+						<Anchors>
+							<Anchor point="TOP" relativeTo="RevengeListNameButton2" relativePoint="BOTTOM">
+								<Offset>
+									<AbsDimension x="0" y="0"/>
+								</Offset>
+							</Anchor>
+						</Anchors>
+					</Button>
+					<Button name="RevengeListNameButton4" inherits="RevengeListNameButtonTemplate">
+						<Anchors>
+							<Anchor point="TOP" relativeTo="RevengeListNameButton3" relativePoint="BOTTOM">
+								<Offset>
+									<AbsDimension x="0" y="0"/>
+								</Offset>
+							</Anchor>
+						</Anchors>
+					</Button>
+					<Button name="RevengeListNameButton5" inherits="RevengeListNameButtonTemplate">
+						<Anchors>
+							<Anchor point="TOP" relativeTo="RevengeListNameButton4" relativePoint="BOTTOM">
+								<Offset>
+									<AbsDimension x="0" y="0"/>
+								</Offset>
+							</Anchor>
+						</Anchors>
+					</Button>
+					<Button name="RevengeListNameButton6" inherits="RevengeListNameButtonTemplate">
+						<Anchors>
+							<Anchor point="TOP" relativeTo="RevengeListNameButton5" relativePoint="BOTTOM">
+								<Offset>
+									<AbsDimension x="0" y="0"/>
+								</Offset>
+							</Anchor>
+						</Anchors>
+					</Button>
+					<Button name="RevengeListNameButton7" inherits="RevengeListNameButtonTemplate">
+						<Anchors>
+							<Anchor point="TOP" relativeTo="RevengeListNameButton6" relativePoint="BOTTOM">
+								<Offset>
+									<AbsDimension x="0" y="0"/>
+								</Offset>
+							</Anchor>
+						</Anchors>
+					</Button>
+					<Button name="RevengeListNameButton8" inherits="RevengeListNameButtonTemplate">
+						<Anchors>
+							<Anchor point="TOP" relativeTo="RevengeListNameButton7" relativePoint="BOTTOM">
+								<Offset>
+									<AbsDimension x="0" y="0"/>
+								</Offset>
+							</Anchor>
+						</Anchors>
+					</Button>
+					<Button name="RevengeListNameButton9" inherits="RevengeListNameButtonTemplate">
+						<Anchors>
+							<Anchor point="TOP" relativeTo="RevengeListNameButton8" relativePoint="BOTTOM">
+								<Offset>
+									<AbsDimension x="0" y="0"/>
+								</Offset>
+							</Anchor>
+						</Anchors>
+					</Button>
+					<Button name="RevengeListNameButton10" inherits="RevengeListNameButtonTemplate">
+						<Anchors>
+							<Anchor point="TOP" relativeTo="RevengeListNameButton9" relativePoint="BOTTOM">
+								<Offset>
+									<AbsDimension x="0" y="0"/>
+								</Offset>
+							</Anchor>
+						</Anchors>
+					</Button>
+					<Button name="RevengeListNameButton11" inherits="RevengeListNameButtonTemplate">
+						<Anchors>
+							<Anchor point="TOP" relativeTo="RevengeListNameButton10" relativePoint="BOTTOM">
+								<Offset>
+									<AbsDimension x="0" y="0"/>
+								</Offset>
+							</Anchor>
+						</Anchors>
+					</Button>
+					<Button name="RevengeListNameButton12" inherits="RevengeListNameButtonTemplate">
+						<Anchors>
+							<Anchor point="TOP" relativeTo="RevengeListNameButton11" relativePoint="BOTTOM">
+								<Offset>
+									<AbsDimension x="0" y="0"/>
+								</Offset>
+							</Anchor>
+						</Anchors>
+					</Button>
+					<Button name="RevengeListNameButton13" inherits="RevengeListNameButtonTemplate">
+						<Anchors>
+							<Anchor point="TOP" relativeTo="RevengeListNameButton12" relativePoint="BOTTOM">
+								<Offset>
+									<AbsDimension x="0" y="0"/>
+								</Offset>
+							</Anchor>
+						</Anchors>
+					</Button>
+					<Button name="RevengeListNameButton14" inherits="RevengeListNameButtonTemplate">
+						<Anchors>
+							<Anchor point="TOP" relativeTo="RevengeListNameButton13" relativePoint="BOTTOM">
+								<Offset>
+									<AbsDimension x="0" y="0"/>
+								</Offset>
+							</Anchor>
+						</Anchors>
+					</Button>
+					<Button name="RevengeListNameButton15" inherits="RevengeListNameButtonTemplate">
+						<Anchors>
+							<Anchor point="TOP" relativeTo="RevengeListNameButton14" relativePoint="BOTTOM">
+								<Offset>
+									<AbsDimension x="0" y="0"/>
+								</Offset>
+							</Anchor>
+						</Anchors>
+					</Button>
+					<Button name="RevengeListNameButton16" inherits="RevengeListNameButtonTemplate">
+						<Anchors>
+							<Anchor point="TOP" relativeTo="RevengeListNameButton15" relativePoint="BOTTOM">
+								<Offset>
+									<AbsDimension x="0" y="0"/>
+								</Offset>
+							</Anchor>
+						</Anchors>
+					</Button>
+					<Button name="RevengeListNameButton17" inherits="RevengeListNameButtonTemplate">
+						<Anchors>
+							<Anchor point="TOP" relativeTo="RevengeListNameButton16" relativePoint="BOTTOM">
+								<Offset>
+									<AbsDimension x="0" y="0"/>
+								</Offset>
+							</Anchor>
+						</Anchors>
+					</Button>
+					<Button name="RevengeListNameButton18" inherits="RevengeListNameButtonTemplate">
+						<Anchors>
+							<Anchor point="TOP" relativeTo="RevengeListNameButton17" relativePoint="BOTTOM">
+								<Offset>
+									<AbsDimension x="0" y="0"/>
+								</Offset>
+							</Anchor>
+						</Anchors>
+					</Button>
+					<Button name="RevengeListNameButton19" inherits="RevengeListNameButtonTemplate">
+						<Anchors>
+							<Anchor point="TOP" relativeTo="RevengeListNameButton18" relativePoint="BOTTOM">
+								<Offset>
+									<AbsDimension x="0" y="0"/>
+								</Offset>
+							</Anchor>
+						</Anchors>
+					</Button>
+					<Button name="RevengeListNameButton20" inherits="RevengeListNameButtonTemplate">
+						<Anchors>
+							<Anchor point="TOP" relativeTo="RevengeListNameButton19" relativePoint="BOTTOM">
+								<Offset>
+									<AbsDimension x="0" y="0"/>
+								</Offset>
+							</Anchor>
+						</Anchors>
+					</Button>
+					<ScrollFrame name="RevengeListNameScrollFrame" inherits="FauxScrollFrameTemplate">
+						<Size>
+							<AbsDimension x="296" y="332"/>
+						</Size>
+						<Anchors>
+							<Anchor point="TOPRIGHT" relativeTo="RevengeListFrame">
+								<Offset>
+									<AbsDimension x="-67" y="-75"/>
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Layers>
+							<Layer level="ARTWORK">
+								<Texture file="Interface\PaperDollInfoFrame\UI-Character-ScrollBar">
+									<Size>
+										<AbsDimension x="31" y="256"/>
+									</Size>
+									<Anchors>
+										<Anchor point="TOPLEFT" relativePoint="TOPRIGHT">
+											<Offset>
+												<AbsDimension x="-2" y="5"/>
+											</Offset>
+										</Anchor>
+									</Anchors>
+									<TexCoords left="0" right="0.484375" top="0" bottom="1.0"/>
+								</Texture>
+								<Texture file="Interface\PaperDollInfoFrame\UI-Character-ScrollBar">
+									<Size>
+										<AbsDimension x="31" y="106"/>
+									</Size>
+									<Anchors>
+										<Anchor point="BOTTOMLEFT" relativePoint="BOTTOMRIGHT">
+											<Offset>
+												<AbsDimension x="-2" y="-2"/>
+											</Offset>
+										</Anchor>
+									</Anchors>
+									<TexCoords left="0.515625" right="1.0" top="0" bottom="0.4140625"/>
+								</Texture>
+							</Layer>
+						</Layers>
+						<Scripts>
+							<OnVerticalScroll>
+								FauxScrollFrame_OnVerticalScroll( self, offset, 16, Revenge:UpdateView() );
+							</OnVerticalScroll>
+						</Scripts>
+					</ScrollFrame>
+				</Frames>
+				<Scripts>
+					<OnShow>
+						Revenge:UpdateView();
+					</OnShow>
+				</Scripts>
+			</Frame>
+		</Frames><!--
+		<Scripts>
+			<OnLoad>
+				RevengeList_OnLoad();
+			</OnLoad>
+			<OnEvent>
+				RevengeList_OnEvent(event);
+			</OnEvent>
+		</Scripts> -->
+	</Frame>
+</Ui>
