@@ -8,7 +8,7 @@
 
 local AddOnName = "Revenge";
 local DBName = "RevengeDB";
-local Version = GetAddOnMetadata("Revenge", "Version");
+local Version = C_Addons.GetAddOnMetadata("Revenge", "Version");
 
 -- Create our addon.
 Revenge = LibStub("AceAddon-3.0"):NewAddon( AddOnName, "AceConsole-3.0", "AceEvent-3.0" );
